@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मराठीतून इंग्रजी शिका आणि बोला — गणेश पाटील (Ganesh Patil)</title>
+
+  <!-- Google Fonts: Noto Sans Devanagari, Tiro Devanagari Marathi & Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royalDark: '#0F172A',
+            royalNavy: '#1E3A8A',
+            royalMid: '#172554',
+            saffron: '#F59E0B',
+            saffronDeep: '#D97706',
+            emeraldBrand: '#10B981',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            serifMr: ['"Tiro Devanagari Marathi"', '"Noto Sans Devanagari"', 'serif'],
+            en: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    .font-en {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-serif-mr {
+      font-family: 'Tiro Devanagari Marathi', 'Noto Sans Devanagari', serif;
+    }
+
+    /* Subtle Hero Architectural Grid */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    /* Floating Gradient Orbs in Hero */
+    @keyframes floatOrbSlow {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(24px, -28px, 0) scale(1.08);
+      }
+    }
+
+    @keyframes floatOrbReverse {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-26px, 22px, 0) scale(1.06);
+      }
+    }
+
+    .orb-float-1 {
+      animation: floatOrbSlow 9s ease-in-out infinite;
+    }
+
+    .orb-float-2 {
+      animation: floatOrbReverse 11s ease-in-out infinite;
+    }
+
+    /* ============================================================
+       CREATOR NAME ("गणेश पाटील • Ganesh Patil") CUSTOM ANIMATIONS
+       ============================================================ */
+    @keyframes auraGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(245, 158, 11, 0.28),
+          0 0 48px rgba(217, 119, 6, 0.16),
+          inset 0 0 18px rgba(251, 191, 36, 0.12);
+        border-color: rgba(251, 191, 36, 0.55);
+      }
+      50% {
+        box-shadow:
+          0 0 34px rgba(245, 158, 11, 0.52),
+          0 0 70px rgba(217, 119, 6, 0.28),
+          inset 0 0 26px rgba(251, 191, 36, 0.24);
+        border-color: rgba(253, 224, 71, 0.9);
+      }
+    }
+
+    .creator-aura-card {
+      animation: auraGlow 3.6s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .creator-aura-card:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    /* Golden Shimmer Sweep Across Creator Name */
+    @keyframes goldenShimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .creator-name-shimmer {
+      background: linear-gradient(
+        110deg,
+        #FDE68A 0%,
+        #F59E0B 24%,
+        #FFFFFF 48%,
+        #FBBF24 72%,
+        #FDE68A 100%
+      );
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldenShimmer 4.5s ease-in-out infinite;
+    }
+
+    /* Staggered Letter Reveal */
+    @keyframes letterPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.88);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .char-reveal {
+      display: inline-block;
+      opacity: 0;
+      animation: letterPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animated SVG Signature Underline */
+    @keyframes drawSignatureLine {
+      0% {
+        stroke-dashoffset: 340;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .signature-stroke {
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: drawSignatureLine 1.8s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+    }
+
+    /* Floating Sparkle Particles around Creator Badge */
+    @keyframes sparkleFloat {
+      0%, 100% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-10px) scale(1.2) rotate(22deg);
+        opacity: 1;
+      }
+    }
+
+    .sparkle-1 {
+      animation: sparkleFloat 2.8s ease-in-out infinite;
+    }
+    .sparkle-2 {
+      animation: sparkleFloat 3.4s ease-in-out 0.6s infinite;
+    }
+    .sparkle-3 {
+      animation: sparkleFloat 3.1s ease-in-out 1.2s infinite;
+    }
+    .sparkle-4 {
+      animation: sparkleFloat 3.7s ease-in-out 1.8s infinite;
+    }
+
+    /* Click/Hover Interactive Burst Sparkle */
+    @keyframes burstStar {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(90deg);
+      }
+    }
+
+    .burst-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: burstStar 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Audio Pulse Animation */
+    @keyframes audioPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .audio-speaking {
+      animation: audioPulse 1.2s infinite;
+      background-color: #10B981 !important;
+      color: #FFFFFF !important;
+      border-color: #059669 !important;
+    }
+
+    /* Card Hover Elevation */
+    .course-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb-float-1,
+      .orb-float-2,
+      .creator-aura-card,
+      .creator-name-shimmer,
+      .sparkle-1,
+      .sparkle-2,
+      .sparkle-3,
+      .sparkle-4 {
+        animation: none !important;
+      }
+      .char-reveal,
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+  <!-- ========================================================= -->
+  <!-- STICKY GLASSMORPHISM HEADER                               -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#0F172A]/90 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center font-extrabold text-base sm:text-lg text-[#0F172A] shadow-lg shadow-amber-500/25 group-hover:scale-105 transition">
+            GP
+          </div>
+          <div>
+            <span class="block text-sm sm:text-lg font-extrabold tracking-tight leading-tight text-white">
+              मराठीतून इंग्रजी शिका
+            </span>
+            <span class="block text-[11px] sm:text-xs font-en text-amber-300 font-semibold">
+              Speak English Confidently
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200" aria-label="मुख्य नेव्हिगेशन">
+          <a href="#courses" class="hover:text-amber-300 transition py-2">४ अभ्यासक्रम (Courses)</a>
+          <a href="#roadmap" class="hover:text-amber-300 transition py-2">कसे शिकावे? (Roadmap)</a>
+          <a href="#live-practice" class="hover:text-amber-300 transition py-2">थेट सराव (Audio Demo)</a>
+          <a href="#creator-vision" class="hover:text-amber-300 transition py-2">निर्मात्याबद्दल</a>
+        </nav>
+
+        <!-- Animated Creator Pill Badge + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="#creator-spotlight"
+            class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-amber-500/20 via-amber-400/25 to-amber-500/20 border border-amber-400/50 hover:border-amber-300 text-xs sm:text-sm font-bold text-amber-200 shadow-sm transition"
+            title="निर्मिती: गणेश पाटील (Ganesh Patil)"
+          >
+            <span class="text-amber-400 animate-pulse">✦</span>
+            <span>निर्मिती: <strong class="text-white">गणेश पाटील</strong></span>
+          </a>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            onclick="toggleMobileMenu()"
+            aria-label="मेनू उघडा"
+            class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenuDrawer" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10 space-y-1.5">
+        <a href="#courses" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/10">
+          📚 ४ संपूर्ण अभ्यासक्रम (What We Offer)
+        </a>
+        <a href="#roadmap" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/10">
+          🗺️ कसे शिकावे? (4-Step Learning Path)
+        </a>
+        <a href="#live-practice" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/10">
+          🔊 आजचा सराव — ऐका आणि बोला (Audio Demo)
+        </a>
+        <a href="#creator-vision" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-amber-300 hover:bg-white/10">
+          ✨ गणेश पाटील यांचा संदेश
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO SECTION WITH ANIMATED CREATOR SPOTLIGHT              -->
+  <!-- ========================================================= -->
+  <section id="top" class="relative bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#172554] text-white overflow-hidden">
+    <!-- Subtle Grid Overlay -->
+    <div class="absolute inset-0 hero-grid-bg pointer-events-none"></div>
+
+    <!-- Floating Animated Gradient Orbs -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-amber-500/20 blur-3xl orb-float-1 pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-blue-400/20 blur-3xl orb-float-2 pointer-events-none"></div>
+    <div class="absolute bottom-8 left-1/3 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Column: Inspiring Marathi Headline & CTAs -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-bold backdrop-blur-sm">
+            <span>🇮🇳</span>
+            <span>सर्वांसाठी सोपे, मोफत आणि परिणामकारक इंग्रजी शिक्षण</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.2] tracking-tight">
+            येथे तुम्ही संपूर्ण
+            <span class="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+              इंग्रजी शिकाल
+            </span>
+            आणि आत्मविश्वासाने
+            <span class="underline decoration-amber-400/80 decoration-4 underline-offset-8">
+              बोलाल!
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            मराठी भाषेतून इंग्रजी शिकण्याचा सर्वात सोपा, टप्प्याटप्प्याने आणि प्रत्यक्ष सरावाचा राजमार्ग. दररोजचे धडे, ऑडिओ उच्चार, प्रश्नोत्तरे आणि मायक्रोफोन तपासणीसह आजच तुमच्या इंग्रजी बोलण्याची सुरुवात करा!
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+            <a
+              href="#courses"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] hover:from-amber-400 hover:to-amber-600 text-[#0F172A] font-extrabold text-base shadow-xl shadow-amber-500/25 transition transform hover:-translate-y-0.5 text-center"
+            >
+              ४ अभ्यासक्रम पहा (Explore Courses) ↓
+            </a>
+            <a
+              href="#live-practice"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/25 font-bold text-base backdrop-blur-sm transition flex items-center justify-center gap-2"
+            >
+              <span>🔊</span>
+              <span>आजचा उच्चार सराव करा</span>
+            </a>
+          </div>
+
+          <!-- Audience Chips -->
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-blue-200">
+            <span class="font-bold text-white">कोणासाठी उपयुक्त:</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🎓 विद्यार्थी</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🏠 गृहिणी</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">💼 नोकरी शोधणारे</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10">🌱 नवशिके</span>
+          </div>
+        </div>
+
+        <!-- Right Column: ANIMATED CREATOR SPOTLIGHT CARD ("गणेश पाटील • Ganesh Patil") -->
+        <div id="creator-spotlight" class="lg:col-span-5">
+          <div
+            id="creatorCardInteractive"
+            onclick="triggerCreatorSparkles(event)"
+            onmouseenter="triggerCreatorSparkles(event)"
+            class="creator-aura-card relative rounded-3xl bg-gradient-to-b from-slate-900/90 via-[#172554]/95 to-slate-900/95 border-2 border-amber-400/60 p-6 sm:p-8 backdrop-blur-xl cursor-pointer overflow-hidden select-none"
+          >
+            <!-- Decorative Floating Sparkles -->
+            <span class="sparkle-1 absolute top-4 right-6 text-amber-300 text-xl pointer-events-none">✦</span>
+            <span class="sparkle-2 absolute top-14 left-5 text-yellow-200 text-sm pointer-events-none">✧</span>
+            <span class="sparkle-3 absolute bottom-16 right-5 text-amber-400 text-lg pointer-events-none">✦</span>
+            <span class="sparkle-4 absolute bottom-6 left-7 text-amber-200 text-base pointer-events-none">✧</span>
+
+            <!-- Creator Ribbon -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-extrabold tracking-wide">
+                <span>🏆</span>
+                <span>संकल्पना व निर्मिती (Creator)</span>
+              </span>
+              <span class="text-[11px] text-amber-200/80 font-medium">स्पर्श करा ✨</span>
+            </div>
+
+            <!-- Emblem + Animated Name Reveal -->
+            <div class="flex flex-col items-center text-center space-y-3">
+              <div class="relative">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#D97706] via-[#F59E0B] to-yellow-300 p-1 shadow-lg shadow-amber-500/30">
+                  <div class="w-full h-full rounded-full bg-[#0F172A] flex items-center justify-center">
+                    <span class="font-serif-mr text-2xl sm:text-3xl font-bold text-amber-300">GP</span>
+                  </div>
+                </div>
+                <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 border-2 border-[#0F172A] flex items-center justify-center text-xs text-white font-bold">
+                  ✓
+                </span>
+              </div>
+
+              <!-- Animated Marathi & English Creator Name -->
+              <div class="space-y-1 pt-1">
+                <h2
+                  id="animatedMarathiName"
+                  class="text-3xl sm:text-4xl font-black tracking-wide creator-name-shimmer"
+                  aria-label="गणेश पाटील"
+                >
+                  गणेश पाटील
+                </h2>
+                <p
+                  id="animatedEnglishName"
+                  class="font-en text-base sm:text-lg font-extrabold tracking-[0.18em] uppercase text-amber-200/95"
+                  aria-label="Ganesh Patil"
+                >
+                  GANESH PATIL
+                </p>
+
+                <!-- Animated SVG Golden Brush Underline -->
+                <svg class="w-56 h-4 mx-auto overflow-visible" viewBox="0 0 240 16" fill="none">
+                  <path
+                    class="signature-stroke"
+                    d="M6 11C65 3 165 3 234 11"
+                    stroke="url(#goldGrad)"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                  <defs>
+                    <linearGradient id="goldGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F59E0B" />
+                      <stop offset="50%" stop-color="#FEF08A" />
+                      <stop offset="100%" stop-color="#D97706" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <!-- Heartfelt Marathi Mission Statement -->
+              <p class="text-xs sm:text-sm text-blue-100/95 leading-relaxed bg-white/5 border border-white/10 rounded-2xl p-4 mt-2">
+                “प्रत्येक मराठी माणसाला—मग तो विद्यार्थी असो, गृहिणी असो किंवा नोकरी-व्यवसाय करणारा युवक असो—कोणत्याही भीतीशिवाय आणि स्वतःच्या मातृभाषेतून सहज इंग्रजी शिकता व बोलता यावे, यासाठी <strong class="text-amber-300">गणेश पाटील</strong> यांनी हा संपूर्ण अभ्यासक्रम प्रेमाने तयार केला आहे.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Stats Strip -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4 sm:p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-black text-amber-300 font-en">
+            <span class="counter-num" data-target="4">0</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">संपूर्ण अभ्यासक्रम</div>
+          <div class="text-[11px] text-blue-200 font-en">Interactive Modules</div>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4 sm:p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-black text-emerald-300 font-en">
+            <span class="counter-num" data-target="30">0</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">दिवसांचा सराव आराखडा</div>
+          <div class="text-[11px] text-blue-200 font-en">30-Day Daily Challenge</div>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4 sm:p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-black text-amber-300 font-en">
+            <span class="counter-num" data-target="25">0</span>+
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">महत्त्वाचे प्रश्न व उत्तरे</div>
+          <div class="text-[11px] text-blue-200 font-en">Everyday Q&amp;A + 32 Cards</div>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4 sm:p-5 text-center">
+          <div class="text-3xl sm:text-4xl font-black text-emerald-300 font-en">
+            <span class="counter-num" data-target="100">0</span>%
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">मराठीतून सोपे मार्गदर्शन</div>
+          <div class="text-[11px] text-blue-200 font-en">Audio + Mic Practice</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom SVG Wave Divider -->
+    <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+      <svg class="relative block w-full h-8 sm:h-12" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path
+          d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+          fill="#F8FAFC"
+        ></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 2: 4 COMPLETE COURSES ("WHAT WE OFFER")           -->
+  <!-- ========================================================= -->
+  <section id="courses" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="text-center max-w-3xl mx-auto space-y-3 reveal-on-scroll">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-[#D97706] text-xs sm:text-sm font-extrabold">
+        ✨ संपूर्ण अभ्यासक्रम संच (Complete Course Suite)
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-black text-[#0F172A] leading-tight">
+        गणेश पाटील यांनी तयार केलेले <span class="text-[#1E3A8A]">४ संपूर्ण अभ्यासक्रम</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        पायाभूत व्याकरणापासून ते ३० दिवसांच्या रोजच्या सरावापर्यंत आणि ऑडिओ-मायक्रोफोन तपासणीपर्यंत—तुम्हाला परिपूर्ण इंग्रजी बोलता यावे म्हणून हे चारही विभाग एकत्रित दिले आहेत.
+      </p>
+    </div>
+
+    <!-- 4 Detailed Course Cards Grid -->
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-7">
+      <!-- COURSE CARD 1 -->
+      <article class="course-card reveal-on-scroll bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+        <div>
+          <!-- Top Accent Bar -->
+          <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-600"></div>
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                    अभ्यासक्रम १ • ३० दिवस
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1 leading-snug">
+                    ३० दिवसांचा इंग्रजी संभाषण अभ्यासक्रम
+                  </h3>
+                  <p class="font-en text-xs font-bold text-emerald-700">
+                    30-Day English Speaking Practice
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              दररोज १ छोटा धडा घेऊन ३० दिवसांत इंग्रजी बोलायला शिका. यात ३ टप्पे आहेत: <strong>Phase 1</strong> (दिवस १–१०: मूलभूत वाक्ये), <strong>Phase 2</strong> (दिवस ११–२०: काळ व क्रियापदे), आणि <strong>Phase 3</strong> (दिवस २१–३०: प्रत्यक्ष संभाषण), सोबतच प्रोग्रेस ट्रॅकर आणि चेक-ऑफ सुविधा.
+            </p>
+
+            <!-- Feature Tags -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">📅 ३० दैनिक धडे</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">📊 प्रोग्रेस ट्रॅकर</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">✅ चेक-ऑफ सुविधा</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Actions -->
+        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex flex-col sm:flex-row gap-3">
+          <a
+            href="30 days english pratice course.html"
+            class="flex-1 py-3.5 px-5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-800 text-white font-extrabold text-sm text-center shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <span>सुरू करा (Open Course)</span>
+            <span>→</span>
+          </a>
+          <button
+            type="button"
+            onclick="openCourseModal(0)"
+            class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-amber-50 text-slate-800 hover:text-[#D97706] border border-slate-200 hover:border-amber-300 font-bold text-sm transition cursor-pointer"
+          >
+            माहिती पहा (Preview Details)
+          </button>
+        </div>
+      </article>
+
+      <!-- COURSE CARD 2 -->
+      <article class="course-card reveal-on-scroll bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-2 bg-gradient-to-r from-[#1E3A8A] to-indigo-600"></div>
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-blue-50 border border-blue-200 text-[#1E3A8A] shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg bg-blue-100 text-[#1E3A8A] text-xs font-extrabold">
+                    अभ्यासक्रम २ • संपूर्ण गाईड
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1 leading-snug">
+                    मराठीतून इंग्रजी शिका — संपूर्ण गाईड
+                  </h3>
+                  <p class="font-en text-xs font-bold text-[#1E3A8A]">
+                    English 101 Marathi Guide (Levels 1–5)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              Levels 1 ते 5 चा संपूर्ण अभ्यासक्रम, ६ सविस्तर धडे, दैनंदिन जीवनातील २५ महत्त्वाचे प्रश्न व उत्तरे, प्रत्यक्ष संभाषण, स्वतः वाक्ये तयार करणारे <strong>'Sentence Builder'</strong>, ३२ फ्लॅशकार्ड्स आणि १२ प्रश्नांची सराव चाचणी.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">📖 Levels 1–5 सार</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">🛠️ Sentence Builder</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">🃏 ३२ कार्ड्स व चाचणी</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex flex-col sm:flex-row gap-3">
+          <a
+            href="marathi to english speak and learn.html"
+            class="flex-1 py-3.5 px-5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-800 text-white font-extrabold text-sm text-center shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <span>सुरू करा (Open Course)</span>
+            <span>→</span>
+          </a>
+          <button
+            type="button"
+            onclick="openCourseModal(1)"
+            class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-amber-50 text-slate-800 hover:text-[#D97706] border border-slate-200 hover:border-amber-300 font-bold text-sm transition cursor-pointer"
+          >
+            माहिती पहा (Preview Details)
+          </button>
+        </div>
+      </article>
+
+      <!-- COURSE CARD 3 -->
+      <article class="course-card reveal-on-scroll bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-2 bg-gradient-to-r from-[#F59E0B] to-[#D97706]"></div>
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[#D97706] shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">
+                    अभ्यासक्रम ३ • ऑडिओ ट्रेनर
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1 leading-snug">
+                    ऐका आणि म्हणा — उच्चार सराव
+                  </h3>
+                  <p class="font-en text-xs font-bold text-[#D97706]">
+                    Listen &amp; Repeat Audio Trainer
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              इंग्रजी आणि मराठी दोन्ही भाषांत वाक्ये ऐकून (🔊) आणि दिलेल्या विरामात मोठ्याने म्हणून सराव करा. यात <strong>'4 Forms'</strong>, <strong>'Be · Have · Do'</strong> (वर्तमान, भूत, भविष्यकाळ), रोजची वाक्ये आणि हळू वेगाने (Slow Mode) ऐकण्याची सुविधा आहे.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">🔊 इंग्रजी + मराठी ऑडिओ</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">🐢 Slow Mode</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">⏸️ बोलण्यासाठी विराम</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex flex-col sm:flex-row gap-3">
+          <a
+            href="listen-and-repeat.html"
+            class="flex-1 py-3.5 px-5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-800 text-white font-extrabold text-sm text-center shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <span>सुरू करा (Open Course)</span>
+            <span>→</span>
+          </a>
+          <button
+            type="button"
+            onclick="openCourseModal(2)"
+            class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-amber-50 text-slate-800 hover:text-[#D97706] border border-slate-200 hover:border-amber-300 font-bold text-sm transition cursor-pointer"
+          >
+            माहिती पहा (Preview Details)
+          </button>
+        </div>
+      </article>
+
+      <!-- COURSE CARD 4 -->
+      <article class="course-card reveal-on-scroll bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-2 bg-gradient-to-r from-purple-600 to-indigo-600"></div>
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-purple-50 border border-purple-200 text-purple-700 shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-xs font-extrabold">
+                    अभ्यासक्रम ४ • आवाज तपासणी
+                  </span>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1 leading-snug">
+                    टप्प्याटप्प्याने बोलायला शिका आणि आवाज तपासा
+                  </h3>
+                  <p class="font-en text-xs font-bold text-purple-700">
+                    Step-by-Step Speaking &amp; Mic Check
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              कर्ता (I, He, She, It, We, You, They, Ram) आणि स्तर (am/is/are, was/were, will be, do/does, did, can/must/may) निवडून होकारार्थी, नकारार्थी व प्रश्नार्थक वाक्ये शिका आणि मायक्रोफोनवर (🎤) बोलून तुमचे उच्चार व वाक्य लगेच तपासा.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">🎤 लाइव्ह माइक तपासणी</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">🧩 ८ कर्ते व ६ स्तर</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">📝 त्वरित सराव चाचणी</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex flex-col sm:flex-row gap-3">
+          <a
+            href="spoken subject -english-practice.html"
+            class="flex-1 py-3.5 px-5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-800 text-white font-extrabold text-sm text-center shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <span>सुरू करा (Open Course)</span>
+            <span>→</span>
+          </a>
+          <button
+            type="button"
+            onclick="openCourseModal(3)"
+            class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-amber-50 text-slate-800 hover:text-[#D97706] border border-slate-200 hover:border-amber-300 font-bold text-sm transition cursor-pointer"
+          >
+            माहिती पहा (Preview Details)
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 3: 4-STEP LEARNING ROADMAP ("कसे शिकावे?")         -->
+  <!-- ========================================================= -->
+  <section id="roadmap" class="py-14 sm:py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 reveal-on-scroll">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 text-[#1E3A8A] text-xs sm:text-sm font-extrabold">
+          🗺️ यशाचा ४-टप्प्यांचा मार्ग (Step-by-Step Learning Path)
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-[#0F172A]">
+          या व्यासपीठावरून <span class="text-[#D97706]">कसे शिकावे?</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          गणेश पाटील यांनी सुचवलेल्या या सोप्या क्रमाने अभ्यास केल्यास अवघ्या ३० दिवसांत तुमची इंग्रजी बोलण्याची भीती पूर्णपणे नाहीशी होईल.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="reveal-on-scroll relative rounded-3xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#1E3A8A] text-white font-en font-extrabold text-lg flex items-center justify-center shadow-sm">
+            1
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">पाया पक्का करा</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            सर्वप्रथम <strong>“मराठीतून इंग्रजी शिका — संपूर्ण गाईड”</strong> उघडून इंग्रजी वाक्यरचना (S-V-O), २५ महत्त्वाचे प्रश्न आणि Sentence Builder समजून घ्या.
+          </p>
+          <a href="marathi to english speak and learn.html" class="inline-block text-xs font-extrabold text-[#1E3A8A] hover:underline pt-1">
+            पायरी १ उघडा →
+          </a>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal-on-scroll relative rounded-3xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-en font-extrabold text-lg flex items-center justify-center shadow-sm">
+            2
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">दररोज १ धडा पूर्ण करा</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>“३० दिवसांचा इंग्रजी संभाषण अभ्यासक्रम”</strong> मधून दररोज फक्त १५ मिनिटे एक छोटा धडा वाचा आणि पूर्ण झाल्यावर ✓ टिक मार्क करा.
+          </p>
+          <a href="30 days english pratice course.html" class="inline-block text-xs font-extrabold text-emerald-700 hover:underline pt-1">
+            पायरी २ उघडा →
+          </a>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal-on-scroll relative rounded-3xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#D97706] text-white font-en font-extrabold text-lg flex items-center justify-center shadow-sm">
+            3
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">ऐका आणि मोठ्याने म्हणा</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>“ऐका आणि म्हणा (Listen &amp; Repeat)”</strong> टूलमध्ये इंग्रजी आणि मराठी दोन्ही वाक्ये ऐका आणि दिलेल्या विरामात मोठ्याने बोलून सराव करा.
+          </p>
+          <a href="listen-and-repeat.html" class="inline-block text-xs font-extrabold text-[#D97706] hover:underline pt-1">
+            पायरी ३ उघडा →
+          </a>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="reveal-on-scroll relative rounded-3xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-purple-700 text-white font-en font-extrabold text-lg flex items-center justify-center shadow-sm">
+            4
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">माइकवर आवाज तपासा</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>“टप्प्याटप्प्याने बोलायला शिका”</strong> मध्ये कर्ता व काळ निवडून स्वतः वाक्य बोला आणि 🎤 बटणावर क्लिक करून तुमचे उच्चार बरोबर आहेत का ते तपासा!
+          </p>
+          <a href="spoken subject -english-practice.html" class="inline-block text-xs font-extrabold text-purple-700 hover:underline pt-1">
+            पायरी ४ उघडा →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: LIVE INTERACTIVE AUDIO PRACTICE WIDGET         -->
+  <!-- ========================================================= -->
+  <section id="live-practice" class="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal-on-scroll bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#172554] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-blue-800/60">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/15">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+            🎧 थेट प्रात्यक्षिक (Live Audio &amp; Speaking Widget)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-2">
+            आजचा सराव — ऐका आणि बोला!
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-200 mt-1">
+            खालील वाक्यांवर क्लिक करून इंग्रजी व मराठी उच्चार ऐका आणि दिलेल्या वेळेत मोठ्याने बोलून सराव करा.
+          </p>
+        </div>
+
+        <!-- Speed Control Toggle -->
+        <div class="flex items-center gap-2 self-start md:self-center">
+          <button
+            id="demoSlowBtn"
+            type="button"
+            onclick="toggleDemoSlowMode()"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold text-amber-200 transition cursor-pointer"
+          >
+            🐢 वेग: सामान्य (1.0x)
+          </button>
+        </div>
+      </div>
+
+      <!-- Status & Repeat Countdown Bar -->
+      <div class="mt-5 p-4 rounded-2xl bg-black/25 border border-white/10">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+          <span id="demoStatusText" class="text-amber-300">तयार • कोणतेही वाक्य निवडा आणि 'ऐका आणि म्हणा' दाबा</span>
+          <span id="demoVoiceBadge" class="text-blue-200 text-xs font-normal">Web Speech Audio</span>
+        </div>
+        <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+          <div id="demoProgressBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-100"></div>
+        </div>
+      </div>
+
+      <!-- 6 Sample Sentences Grid -->
+      <div id="demoSentencesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 5: CREATOR VISION BANNER ("गणेश पाटील यांचा संदेश") -->
+  <!-- ========================================================= -->
+  <section id="creator-vision" class="pb-16 sm:pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal-on-scroll bg-white rounded-3xl p-7 sm:p-10 border border-amber-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="space-y-4 max-w-2xl text-center lg:text-left">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-[#D97706] text-xs font-extrabold">
+          💛 निर्मात्याचा संदेश • गणेश पाटील (Ganesh Patil)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0F172A] leading-snug">
+          “इंग्रजी ही केवळ एक भाषा आहे, ज्ञानाची परीक्षा नाही — ती कोणीही सहज शिकू शकते!”
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          अनेकदा आपल्याकडे उत्तम कौशल्य आणि ज्ञान असूनही केवळ इंग्रजी बोलता न आल्यामुळे संधी हुकतात. हीच अडचण दूर करण्यासाठी <strong>गणेश पाटील</strong> यांनी सोप्या मराठी स्पष्टीकरणासह हे चारही इंटरॅक्टिव्ह कोर्सेस सर्वांसाठी खुले केले आहेत. आजच पहिले पाऊल उचला!
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 w-full sm:w-auto shrink-0">
+        <a
+          href="30 days english pratice course.html"
+          class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] hover:from-amber-400 hover:to-amber-600 text-[#0F172A] font-extrabold text-sm text-center shadow-md transition"
+        >
+          🚀 दिवस १ पासून सुरुवात करा
+        </a>
+        <a
+          href="marathi to english speak and learn.html"
+          class="px-6 py-3.5 rounded-2xl bg-[#1E3A8A] hover:bg-blue-800 text-white font-bold text-sm text-center transition"
+        >
+          📘 संपूर्ण मराठी गाईड उघडा
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER WITH DIRECT LINKS TO ALL 4 HTML FILES              -->
+  <!-- ========================================================= -->
+  <footer class="mt-auto bg-[#0F172A] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <!-- Brand & Creator Credit -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] flex items-center justify-center font-extrabold text-base text-[#0F172A]">
+              अ→A
+            </div>
+            <div>
+              <div class="text-base font-extrabold text-white">मराठीतून इंग्रजी शिका आणि बोला</div>
+              <div class="text-xs font-en text-amber-300">Complete Marathi to English Platform</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            निर्मिती व संकल्पना: <strong class="text-amber-300">गणेश पाटील (Ganesh Patil)</strong> — सर्वांसाठी सोपे, व्यावहारिक आणि आत्मविश्वास देणारे इंग्रजी शिक्षण.
+          </p>
+        </div>
+
+        <!-- Direct Course File Links -->
+        <div class="md:col-span-7">
+          <h3 class="text-sm font-extrabold text-white uppercase tracking-wider mb-3">
+            सर्व ४ अभ्यासक्रम (Direct Course Links)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <a
+              href="30 days english pratice course.html"
+              class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-amber-300 transition flex items-center justify-between"
+            >
+              <span>१. ३० दिवसांचा संभाषण अभ्यासक्रम</span>
+              <span>→</span>
+            </a>
+            <a
+              href="marathi to english speak and learn.html"
+              class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-amber-300 transition flex items-center justify-between"
+            >
+              <span>२. मराठीतून इंग्रजी संपूर्ण गाईड</span>
+              <span>→</span>
+            </a>
+            <a
+              href="listen-and-repeat.html"
+              class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-amber-300 transition flex items-center justify-between"
+            >
+              <span>३. ऐका आणि म्हणा (Audio Trainer)</span>
+              <span>→</span>
+            </a>
+            <a
+              href="spoken subject -english-practice.html"
+              class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-amber-300 transition flex items-center justify-between"
+            >
+              <span>४. टप्प्याटप्प्याने बोला व Mic Check</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
+        <p>
+          निर्मिती व संकल्पना: <strong class="text-amber-300">गणेश पाटील (Ganesh Patil)</strong> — सर्वांसाठी सोपे इंग्रजी शिक्षण
+        </p>
+        <p class="font-en">Learn &amp; Speak English from Marathi • Every Day Practice</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- COURSE SYLLABUS PREVIEW MODAL ("माहिती पहा")              -->
+  <!-- ========================================================= -->
+  <div
+    id="coursePreviewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalCourseTitle"
+    onclick="if(event.target === this) closeCourseModal()"
+  >
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span id="modalCourseBadge" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#D97706] text-xs font-extrabold">
+            अभ्यासक्रम माहिती
+          </span>
+          <h3 id="modalCourseTitle" class="text-xl sm:text-2xl font-black text-[#0F172A] mt-2">
+            अभ्यासक्रमाचे नाव
+          </h3>
+          <p id="modalCourseSub" class="font-en text-xs sm:text-sm font-bold text-[#1E3A8A]">
+            English Subtitle
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCourseModal()"
+          aria-label="बंद करा"
+          class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p id="modalCourseDesc" class="text-sm text-slate-700 leading-relaxed"></p>
+
+      <div class="bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-2.5">
+        <h4 class="text-sm font-extrabold text-[#1E3A8A]">या अभ्यासक्रमातील प्रमुख वैशिष्ट्ये व घटक:</h4>
+        <ul id="modalCourseHighlights" class="space-y-2 text-xs sm:text-sm text-slate-700">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+        <span id="modalFileLabel" class="text-xs font-en text-slate-400"></span>
+        <div class="flex w-full sm:w-auto gap-3">
+          <button
+            type="button"
+            onclick="closeCourseModal()"
+            class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer"
+          >
+            बंद करा
+          </button>
+          <a
+            id="modalOpenCourseLink"
+            href="#"
+            class="flex-1 sm:flex-initial px-6 py-3 rounded-2xl bg-[#1E3A8A] hover:bg-blue-800 text-white font-extrabold text-sm text-center shadow-sm transition"
+          >
+            हा अभ्यासक्रम सुरू करा →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: ANIMATIONS, COURSE MODAL & LIVE AUDIO DEMO    -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // 1. ANIMATE CREATOR NAME CHARACTER BY CHARACTER + SPARKLES
+    // -----------------------------------------------------------
+    function animateCreatorCharacters() {
+      const mrEl = document.getElementById('animatedMarathiName');
+      const enEl = document.getElementById('animatedEnglishName');
+
+      if (mrEl) {
+        // Use Intl.Segmenter for proper Devanagari grapheme clusters (ग, णे, श, पा, टी, ल)
+        const text = 'गणेश पाटील';
+        const segments =
+          typeof Intl !== 'undefined' && Intl.Segmenter
+            ? [...new Intl.Segmenter('mr', { granularity: 'grapheme' }).segment(text)].map((s) => s.segment)
+            : text.split('');
+
+        mrEl.innerHTML = segments
+          .map((ch, idx) =>
+            ch === ' '
+              ? '<span>&nbsp;</span>'
+              : `<span class="char-reveal" style="animation-delay:${0.15 + idx * 0.09}s">${ch}</span>`
+          )
+          .join('');
+      }
+
+      if (enEl) {
+        const enText = 'GANESH PATIL';
+        enEl.innerHTML = enText
+          .split('')
+          .map((ch, idx) =>
+            ch === ' '
+              ? '<span>&nbsp;</span>'
+              : `<span class="char-reveal" style="animation-delay:${0.55 + idx * 0.05}s">${ch}</span>`
+          )
+          .join('');
+      }
+    }
+
+    function triggerCreatorSparkles(e) {
+      const card = document.getElementById('creatorCardInteractive');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = e && e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const y = e && e.clientY ? e.clientY - rect.top : rect.height / 2;
+
+      const symbols = ['✦', '✧', '★', '✨'];
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'burst-particle text-amber-300 font-bold text-sm';
+        spark.textContent = symbols[i % symbols.length];
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 42 + Math.random() * 35;
+        spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        card.appendChild(spark);
+        setTimeout(() => spark.remove(), 900);
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 2. MOBILE MENU & SCROLL REVEAL + ANIMATED COUNTERS
+    // -----------------------------------------------------------
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenuDrawer').classList.add('hidden');
+    }
+
+    function initScrollRevealAndCounters() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+      // Animate Stat Counters
+      document.querySelectorAll('.counter-num').forEach((el) => {
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const duration = 1300;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // -----------------------------------------------------------
+    // 3. COURSE DETAILS MODAL DATA (ALL 4 HTML FILES)
+    // -----------------------------------------------------------
+    const COURSES_METADATA = [
+      {
+        badge: 'अभ्यासक्रम १ • ३० दिवस',
+        title: '३० दिवसांचा इंग्रजी संभाषण अभ्यासक्रम',
+        subtitle: '30-Day English Speaking Practice',
+        file: '30 days english pratice course.html',
+        desc: 'दररोज १ छोटा धडा घेऊन ३० दिवसांत इंग्रजी बोलायला शिका. यात ३ टप्पे आहेत: Phase 1 (दिवस १–१०: मूलभूत वाक्ये), Phase 2 (दिवस ११–२०: काळ व क्रियापदे), आणि Phase 3 (दिवस २१–३०: प्रत्यक्ष संभाषण), सोबतच प्रोग्रेस ट्रॅकर आणि चेक-ऑफ सुविधा.',
+        highlights: [
+          'Phase 1 (दिवस १ ते १०): Daily Routine, Asking Questions, Am/Is/Are, This/That, Have/Has, Can/Can\'t, There is/are, Articles.',
+          'Phase 2 (दिवस ११ ते २०): Prepositions, Linking Words, Past Simple, Future (will & going to), Present Perfect, Should, Could, Would.',
+          'Phase 3 (दिवस २१ ते ३०): Used to, Have to, Shopping/Restaurant/Phone Conversations, Must, Supposed to, Storytelling & Past Modals.',
+          'प्रत्येक दिवसाचा सराव पूर्ण झाल्यावर ✓ टिक मार्क करून स्वतःची प्रगती टक्केवारीत पाहण्याची सोय.',
+        ],
+      },
+      {
+        badge: 'अभ्यासक्रम २ • संपूर्ण गाईड',
+        title: 'मराठीतून इंग्रजी शिका — संपूर्ण गाईड',
+        subtitle: 'English 101 Marathi Guide (Levels 1–5)',
+        file: 'marathi to english speak and learn.html',
+        desc: 'Levels 1 ते 5 चा संपूर्ण अभ्यासक्रम, ६ सविस्तर धडे, दैनंदिन जीवनातील २५ महत्त्वाचे प्रश्न व उत्तरे, प्रत्यक्ष संभाषण, स्वतः वाक्ये तयार करणारे \'Sentence Builder\', ३२ फ्लॅशकार्ड्स आणि १२ प्रश्नांची सराव चाचणी.',
+        highlights: [
+          '५ टप्प्यांचा संपूर्ण अभ्यासक्रम (Beginner ते Advanced) मराठी स्पष्टीकरणासह.',
+          '६ सविस्तर धडे: वाक्यरचना (S-V-O), १० खास वाक्प्रचार, उपयोगी वाक्ये, टॉप २५ प्रश्नोत्तरे आणि प्रत्यक्ष संवाद.',
+          'इंटरॅक्टिव्ह Sentence Builder: कर्ता, क्रियापद आणि कर्म निवडून तिन्ही काळांत वाक्ये तयार करा.',
+          '३२ ऑडिओ फ्लॅशकार्ड्स आणि १२ प्रश्नांची गुणांसह सराव चाचणी.',
+        ],
+      },
+      {
+        badge: 'अभ्यासक्रम ३ • ऑडिओ ट्रेनर',
+        title: 'ऐका आणि म्हणा — उच्चार सराव',
+        subtitle: 'Listen & Repeat Audio Trainer',
+        file: 'listen-and-repeat.html',
+        desc: 'इंग्रजी आणि मराठी दोन्ही भाषांत वाक्ये ऐकून (🔊) आणि दिलेल्या विरामात मोठ्याने म्हणून सराव करा. यात \'4 Forms\', \'Be · Have · Do\' (वर्तमान, भूत, भविष्यकाळ), रोजची वाक्ये आणि हळू वेगाने (Slow Mode) ऐकण्याची सुविधा आहे.',
+        highlights: [
+          '4 Forms विभाग: होकारार्थी, प्रश्नार्थक, नकारार्थी आणि नकारार्थी प्रश्न यांचा मराठी उच्चारासह सराव.',
+          'Be · Have · Do विभाग: वर्तमानकाळ (Present), भूतकाळ (Past) आणि भविष्यकाळ (Future) तुलनात्मक तक्ता.',
+          'Daily Sentences: दररोजच्या संभाषणातील महत्त्वाची वाक्ये ऑडिओ व मराठी अर्थासह.',
+          'Play All ऑटो-प्ले मोड, Slow Mode (हळू वेग) आणि प्रत्येक वाक्यानंतर बोलण्यासाठी योग्य विराम.',
+        ],
+      },
+      {
+        badge: 'अभ्यासक्रम ४ • आवाज तपासणी',
+        title: 'टप्प्याटप्प्याने बोलायला शिका आणि आवाज तपासा',
+        subtitle: 'Step-by-Step Speaking & Mic Check',
+        file: 'spoken subject -english-practice.html',
+        desc: 'कर्ता (I, He, She, It, We, You, They, Ram) आणि स्तर (am/is/are, was/were, will be, do/does, did, can/must/may) निवडून होकारार्थी, नकारार्थी व प्रश्नार्थक वाक्ये शिका आणि मायक्रोफोनवर (🎤) बोलून तुमचे उच्चार व वाक्य लगेच तपासा.',
+        highlights: [
+          '८ कर्ते (I, He, She, It, We, You, They, Ram) आणि ६ व्याकरण स्तरांची निवड.',
+          'प्रत्येक क्रियेचे ४ प्रकार (+ होकार, ? प्रश्न, − नकार, ?− नकारार्थी प्रश्न) इंग्रजी व मराठी ऑडिओसह.',
+          '🎤 लाइव्ह माइक तपासणी: तुम्ही बोललेले वाक्य बरोबर आहे की चूक ते लगेच तपासून दाखवले जाते.',
+          'स्वतःचे ज्ञान तपासण्यासाठी झटपट रिकाम्या जागा भरा (Quiz) विभाग.',
+        ],
+      },
+    ];
+
+    function openCourseModal(index) {
+      const c = COURSES_METADATA[index];
+      if (!c) return;
+      document.getElementById('modalCourseBadge').textContent = c.badge;
+      document.getElementById('modalCourseTitle').textContent = c.title;
+      document.getElementById('modalCourseSub').textContent = c.subtitle;
+      document.getElementById('modalCourseDesc').textContent = c.desc;
+      document.getElementById('modalFileLabel').textContent = `फाइल: ${c.file}`;
+      document.getElementById('modalOpenCourseLink').href = c.file;
+
+      document.getElementById('modalCourseHighlights').innerHTML = c.highlights
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      const modal = document.getElementById('coursePreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCourseModal() {
+      const modal = document.getElementById('coursePreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCourseModal();
+    });
+
+    // -----------------------------------------------------------
+    // 4. LIVE AUDIO DEMO WIDGET ("आजचा सराव — ऐका आणि बोला")
+    // -----------------------------------------------------------
+    const DEMO_SENTENCES = [
+      {
+        en: 'I am learning English step by step.',
+        pron: 'आय ॲम लर्निंग इंग्लिश स्टेप बाय स्टेप.',
+        mr: 'मी टप्प्याटप्प्याने इंग्रजी शिकत आहे.',
+        tag: '३० दिवसांचा कोर्स',
+      },
+      {
+        en: 'Could you speak more slowly, please?',
+        pron: 'कुड यू स्पीक मोअर स्लोली, प्लीज?',
+        mr: 'कृपया तुम्ही थोडं हळू बोलाल का?',
+        tag: 'संपूर्ण मराठी गाईड',
+      },
+      {
+        en: 'We have a meeting today.',
+        pron: 'वी हॅव्ह अ मीटिंग टुडे.',
+        mr: 'आज आमची मीटिंग आहे.',
+        tag: 'Listen & Repeat',
+      },
+      {
+        en: 'She speaks English very confidently.',
+        pron: 'शी स्पीक्स इंग्लिश व्हेरी कॉन्फिडंटली.',
+        mr: 'ती खूप आत्मविश्वासाने इंग्रजी बोलते.',
+        tag: 'Spoken Subject Practice',
+      },
+      {
+        en: 'What do you recommend to eat?',
+        pron: 'व्हॉट डू यू रेकमेंड टू ईट?',
+        mr: 'खायला तुम्ही काय सुचवाल?',
+        tag: 'प्रत्यक्ष संवाद',
+      },
+      {
+        en: 'I will practice every day for thirty days.',
+        pron: 'आय विल प्रॅक्टिस एव्हरी डे फॉर थर्टी डेज.',
+        mr: 'मी तीस दिवस दररोज सराव करेन.',
+        tag: 'दैनिक संकल्प',
+      },
+    ];
+
+    let demoSlow = false;
+    let demoRunId = 0;
+
+    function toggleDemoSlowMode() {
+      demoSlow = !demoSlow;
+      const btn = document.getElementById('demoSlowBtn');
+      btn.textContent = demoSlow ? '🐢 वेग: हळू (0.7x)' : '🐢 वेग: सामान्य (1.0x)';
+      if (demoSlow) {
+        btn.classList.add('bg-amber-400', 'text-[#0F172A]', 'border-amber-300');
+        btn.classList.remove('bg-white/10', 'text-amber-200');
+      } else {
+        btn.classList.remove('bg-amber-400', 'text-[#0F172A]', 'border-amber-300');
+        btn.classList.add('bg-white/10', 'text-amber-200');
+      }
+    }
+
+    function speakUtterance(text, lang) {
+      return new Promise((resolve) => {
+        if (!('speechSynthesis' in window)) {
+          resolve();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const isMr = lang === 'mr';
+        const match = isMr
+          ? voices.find((v) => v.lang.toLowerCase().startsWith('mr')) ||
+            voices.find((v) => v.lang.toLowerCase().startsWith('hi'))
+          : voices.find((v) => v.lang.toLowerCase().startsWith('en-in')) ||
+            voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+
+        if (match) u.voice = match;
+        u.lang = match ? match.lang : isMr ? 'mr-IN' : 'en-IN';
+        u.rate = demoSlow ? 0.68 : 0.92;
+
+        let settled = false;
+        const done = () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            resolve();
+          }
+        };
+        const fallbackTimer = setTimeout(done, 4500);
+        u.onend = done;
+        u.onerror = done;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    function waitWithProgress(ms, myRun) {
+      return new Promise((resolve) => {
+        const bar = document.getElementById('demoProgressBar');
+        const start = performance.now();
+        const timer = setInterval(() => {
+          const pct = Math.min((performance.now() - start) / ms, 1);
+          bar.style.width = `${pct * 100}%`;
+          if (pct >= 1 || myRun !== demoRunId) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 50);
+      });
+    }
+
+    async function playDemoSentence(idx, mode) {
+      const myRun = ++demoRunId;
+      const item = DEMO_SENTENCES[idx];
+      const statusEl = document.getElementById('demoStatusText');
+      const bar = document.getElementById('demoProgressBar');
+
+      document.querySelectorAll('.demo-active-btn').forEach((b) => b.classList.remove('audio-speaking', 'demo-active-btn'));
+      const activeBtn = document.getElementById(`demo-btn-${mode}-${idx}`);
+      if (activeBtn) activeBtn.classList.add('audio-speaking', 'demo-active-btn');
+
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'तुमच्या ब्राउझरमध्ये ऑडिओ उपलब्ध नाही — कृपया मराठी उच्चार वाचून सराव करा.';
+        return;
+      }
+
+      if (mode === 'en') {
+        statusEl.textContent = `🔊 इंग्रजी ऐका: "${item.en}"`;
+        await speakUtterance(item.en, 'en');
+      } else if (mode === 'mr') {
+        statusEl.textContent = `🔊 मराठी ऐका: "${item.mr}"`;
+        await speakUtterance(item.mr, 'mr');
+      } else {
+        // Listen & Repeat Mode
+        bar.style.width = '0%';
+        statusEl.textContent = '🎧 टप्पा १: इंग्रजी वाक्य लक्षपूर्वक ऐका...';
+        await speakUtterance(item.en, 'en');
+        if (myRun !== demoRunId) return;
+
+        statusEl.textContent = '🗣️ टप्पा २: आता तुम्ही मोठ्याने म्हणा! (Repeat Out Loud)';
+        await waitWithProgress(demoSlow ? 3200 : 2400, myRun);
+        if (myRun !== demoRunId) return;
+
+        statusEl.textContent = '🎧 टप्पा ३: मराठी अर्थ ऐका...';
+        bar.style.width = '0%';
+        await speakUtterance(item.mr, 'mr');
+      }
+
+      if (myRun === demoRunId) {
+        bar.style.width = '0%';
+        statusEl.textContent = '✅ सराव पूर्ण! पुढचे वाक्य निवडा किंवा पूर्ण कोर्स उघडा.';
+        if (activeBtn) activeBtn.classList.remove('audio-speaking', 'demo-active-btn');
+      }
+    }
+
+    function renderDemoWidget() {
+      const grid = document.getElementById('demoSentencesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = DEMO_SENTENCES.map(
+        (item, idx) => `
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 flex flex-col justify-between gap-3 hover:bg-white/[0.14] transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold">
+                ${item.tag}
+              </span>
+              <span class="text-[11px] text-blue-200 font-en">#${idx + 1}</span>
+            </div>
+            <div class="font-en text-base sm:text-lg font-extrabold text-white pt-1">
+              ${item.en}
+            </div>
+            <div class="text-xs text-amber-200 font-semibold">
+              उच्चार: ${item.pron}
+            </div>
+            <div class="text-xs sm:text-sm text-blue-100">
+              ${item.mr}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex flex-wrap items-center gap-2">
+            <button
+              id="demo-btn-en-${idx}"
+              type="button"
+              onclick="playDemoSentence(${idx}, 'en')"
+              class="px-3 py-2 rounded-xl bg-white text-[#0F172A] hover:bg-amber-200 text-xs font-extrabold transition cursor-pointer"
+            >
+              🔊 EN
+            </button>
+            <button
+              id="demo-btn-mr-${idx}"
+              type="button"
+              onclick="playDemoSentence(${idx}, 'mr')"
+              class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-bold transition cursor-pointer"
+            >
+              🔊 मराठी
+            </button>
+            <button
+              id="demo-btn-rep-${idx}"
+              type="button"
+              onclick="playDemoSentence(${idx}, 'rep')"
+              class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0F172A] text-xs font-extrabold transition cursor-pointer text-center"
+            >
+              ▶ ऐका आणि म्हणा
+            </button>
+          </div>
+        </div>
+      `
+      ).join('');
+    }
+
+    // Initialize everything on DOM load
+    window.addEventListener('DOMContentLoaded', () => {
+      animateCreatorCharacters();
+      initScrollRevealAndCounters();
+      renderDemoWidget();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
